@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+const { startInterview, submitAnswer, mockChatMessage, completeInterview, getMyInterviews, getInterview } = require('../controllers/interviewController');
+const { protect } = require('../middleware/authMiddleware');
+router.post('/start', protect, startInterview);
+router.post('/answer', protect, submitAnswer);
+router.post('/chat', protect, mockChatMessage);
+router.post('/complete', protect, completeInterview);
+router.get('/', protect, getMyInterviews);
+router.get('/:id', protect, getInterview);
+module.exports = router;
